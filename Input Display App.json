@@ -13452,6 +13452,48 @@
               "conditions": [
                 {
                   "type": {
+                    "value": "FileSystem::PathExists"
+                  },
+                  "parameters": [
+                    "FileSystem::ExecutablePath()+FileSystem::PathDelimiter()+\"save.txt\""
+                  ]
+                }
+              ],
+              "actions": [
+                {
+                  "type": {
+                    "value": "FileSystem::LoadStringFromFileSync"
+                  },
+                  "parameters": [
+                    "settings",
+                    "FileSystem::ExecutablePath()+FileSystem::PathDelimiter()+\"save.txt\"",
+                    "",
+                    ""
+                  ]
+                },
+                {
+                  "type": {
+                    "value": "JSONToVariableStructure2"
+                  },
+                  "parameters": [
+                    "settings",
+                    "global_data"
+                  ]
+                }
+              ],
+              "variables": [
+                {
+                  "name": "settings",
+                  "type": "string",
+                  "value": ""
+                }
+              ]
+            },
+            {
+              "type": "BuiltinCommonInstructions::Standard",
+              "conditions": [
+                {
+                  "type": {
                     "value": "BuiltinCommonInstructions::CompareNumbers"
                   },
                   "parameters": [
@@ -14279,24 +14321,63 @@
                 "True",
                 ""
               ]
-            },
+            }
+          ],
+          "events": [
             {
-              "type": {
-                "value": "EcrireFichierTxt"
-              },
-              "parameters": [
-                "\"input_display_app\"",
-                "\"settings\"",
-                "ToJSON(global_data)"
+              "type": "BuiltinCommonInstructions::Standard",
+              "conditions": [
+                {
+                  "type": {
+                    "value": "SystemInfo::IsNativeDesktopApp"
+                  },
+                  "parameters": [
+                    ""
+                  ]
+                }
+              ],
+              "actions": [
+                {
+                  "type": {
+                    "value": "EcrireFichierTxt"
+                  },
+                  "parameters": [
+                    "\"input_display_app\"",
+                    "\"settings\"",
+                    "ToJSON(global_data)"
+                  ]
+                }
               ]
             },
             {
-              "type": {
-                "value": "PushScene"
-              },
-              "parameters": [
-                "",
-                "\"input time display\""
+              "type": "BuiltinCommonInstructions::Standard",
+              "conditions": [],
+              "actions": [
+                {
+                  "type": {
+                    "value": "FileSystem::SaveStringToFileSync"
+                  },
+                  "parameters": [
+                    "ToJSON(global_data)",
+                    "FileSystem::ExecutablePath()+FileSystem::PathDelimiter()+\"save.txt\"",
+                    ""
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "BuiltinCommonInstructions::Standard",
+              "conditions": [],
+              "actions": [
+                {
+                  "type": {
+                    "value": "PushScene"
+                  },
+                  "parameters": [
+                    "",
+                    "\"input time display\""
+                  ]
+                }
               ]
             }
           ]
@@ -14334,24 +14415,63 @@
                 "=",
                 "buttons.buttons_variables.layout"
               ]
-            },
+            }
+          ],
+          "events": [
             {
-              "type": {
-                "value": "EcrireFichierTxt"
-              },
-              "parameters": [
-                "\"input_display_app\"",
-                "\"settings\"",
-                "ToJSON(global_data)"
+              "type": "BuiltinCommonInstructions::Standard",
+              "conditions": [
+                {
+                  "type": {
+                    "value": "SystemInfo::IsNativeDesktopApp"
+                  },
+                  "parameters": [
+                    ""
+                  ]
+                }
+              ],
+              "actions": [
+                {
+                  "type": {
+                    "value": "EcrireFichierTxt"
+                  },
+                  "parameters": [
+                    "\"input_display_app\"",
+                    "\"settings\"",
+                    "ToJSON(global_data)"
+                  ]
+                }
               ]
             },
             {
-              "type": {
-                "value": "PushScene"
-              },
-              "parameters": [
-                "",
-                "\"gamepad display\""
+              "type": "BuiltinCommonInstructions::Standard",
+              "conditions": [],
+              "actions": [
+                {
+                  "type": {
+                    "value": "FileSystem::SaveStringToFileSync"
+                  },
+                  "parameters": [
+                    "ToJSON(global_data)",
+                    "FileSystem::ExecutablePath()+FileSystem::PathDelimiter()+\"save.txt\"",
+                    ""
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "BuiltinCommonInstructions::Standard",
+              "conditions": [],
+              "actions": [
+                {
+                  "type": {
+                    "value": "PushScene"
+                  },
+                  "parameters": [
+                    "",
+                    "\"gamepad display\""
+                  ]
+                }
               ]
             }
           ]
